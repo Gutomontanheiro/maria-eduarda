@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Feliz 1 mês💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:black;
+  color:white;
+  overflow:hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* FUNDO ESTRELADO */
+.stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+.stars span{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:.8;
+  animation:starMove linear infinite;
+}
+@keyframes starMove{
+  from{transform:translateY(0);}
+  to{transform:translateY(-2000px);}
+}
+
+/* FADE */
+.fade{
+  position:fixed;
+  inset:0;
+  background:black;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.2s ease;
+  z-index:5;
+}
+.fade.active{ opacity:1; }
+
+/* TELAS */
+.screen{
+  position:absolute;
+  inset:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+  opacity:0;
+  transform:scale(.96);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+.screen.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:1;
+}
+
+/* TEXTOS */
+h1{
+  color:#ff9acb;
+  font-size:3rem;
+  margin-bottom:30px;
+}
+p{
+  font-size:1.4rem;
+  line-height:1.9;
+  max-width:780px;
+}
+
+/* BOTÕES */
+.btn{
+  margin-top:50px;
+  padding:20px 55px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(45deg,#ff6fae,#ff1493);
+  color:white;
+  font-size:1.25rem;
+  cursor:pointer;
+  box-shadow:0 0 35px rgba(255,105,180,.5);
+  animation:pulse 2.5s infinite;
+  display:none;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+/* GALERIA HORIZONTAL */
+.gallery{
+  display:flex;          
+  gap:20px;
+  overflow-x:auto;       
+  padding-bottom:10px;
+  margin-top:60px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.photo{
+  flex:0 0 auto;         
+  background: rgba(0,0,0,0.4); /* fundo escuro translúcido */
+  padding:8px;              
+  border-radius:18px;
+  color:white;              
+  box-shadow:0 8px 30px rgba(0,0,0,0.6); /* sombra elegante */
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.photo img{
+  width:auto;            
+  height:200px;          
+  border-radius:12px;
+  background:none;       
+}
+
+.photo p{
+  margin-top:12px;
+  font-size:1.15rem;
+  text-align:center;
+}
+
+/* INPUT */
+input{
+  margin-top:30px;
+  padding:18px;
+  border-radius:18px;
+  border:none;
+  text-align:center;
+  font-size:1.2rem;
+}
+
+/* ===== AJUSTE iPHONE 100% ===== */
+@media (max-width: 768px){
+  html, body{
+    height:100%;
+    overflow-x:hidden;
+  }
+
+  .screen{
+    padding:24px;
+  }
+
+  h1{
+    font-size:2.2rem;
+    margin-bottom:22px;
+  }
+
+  p{
+    font-size:1.15rem;
+    line-height:1.7;
+    max-width:92vw;
+  }
+
+  .btn{
+    padding:18px 40px;
+    font-size:1.1rem;
+    margin-top:38px;
+  }
+
+  input{
+    width:90%;
+    font-size:1.1rem;
+    padding:16px;
+  }
+
+  .gallery{
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    margin-top:40px;
+  }
+
+  .photo img{
+    height:180px; 
+    width:auto;
+  }
+
+  .photo p{
+    font-size:1.05rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fade" id="fade"></div>
+<div class="stars" id="stars"></div>
+
+<audio id="musica" preload="auto" playsinline>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<section class="screen active" id="tela1">
+  <h1>Amor💖</h1>
+  <p id="txt1"></p>
+  <button class="btn" id="btn1" onclick="trocarTela('tela2')">Vamos para sua surpresa ✨</button>
+</section>
+
+<section class="screen" id="tela2">
+  <h1>Nosso começo 💕</h1>
+  <p id="txt2"></p>
+  <button class="btn" id="btn2" onclick="trocarTela('tela3')">Alguns dos nossos momentos 📸</button>
+</section>
+
+<section class="screen" id="tela3">
+  <h1>Nossos momentos 🌹</h1>
+
+  <div class="gallery">
+    <div class="photo">
+      <img src="fotos/foto1.jpg.jpeg">
+      <p>Escolher você foi a minha maior certeza 💖</p>
+    </div>
+    <div class="photo">
+      <img src="fotos/foto2.jpg.jpeg">
+      <p>Cada rosa foi um “fica comigo” em silêncio 🌹</p>
+    </div>
+    <div class="photo">
+      <img src="fotos/foto3.jpg.jpeg">
+      <p>Entre nós, sempre existiu algo especial ✨</p>
+    </div>
+  </div>
+
+  <button class="btn" id="btn3" onclick="trocarTela('tela4')">Uma última surpresa 💍</button>
+</section>
+
+<section class="screen" id="tela4">
+  <h1>Mensagem secreta 💌</h1>
+  <p>Dica: Dia que você ganhou sua aliança</p>
+
+  <input type="password" id="senha" placeholder="Digite a senha">
+  <button class="btn" style="display:block" onclick="verificarSenha()">Revelar 💖</button>
+
+  <p id="mensagemSecreta" style="display:none;margin-top:40px;"></p>
+  <button class="btn" id="btnFinal" onclick="trocarTela('tela5')">Última mensagem 💖</button>
+</section>
+
+<section class="screen" id="tela5">
+  <h1>Para sempre você meu amor 💖</h1>
+  <p id="txtFinal"></p>
+</section>
+
+<script>
+const textos = {
+  txt1: "Isso não é só um site. É um pedaço do meu coração, feito com carinho e pensando em você.",
+  txt2: "Desde 14/12/2025, você virou meu sorriso fácil, meu pensamento diário e o meu lugar seguro.",
+  segredo: "Amor, amar você é leve. É paz no coração, é sorriso sem esforço. Eu te escolheria todos os dias, em qualquer vida.",
+  final: "Podemos às vezes ficar estranhos um com o outro, mas sabemos o amor que temos. Sou grato por cada borboleta no estômago, cada momento e cada passo ao seu lado. Eu te amo. 💕"
+};
+
+function digitar(id, texto, callback){
+  let i=0;
+  const el=document.getElementById(id);
+  el.innerHTML="";
+  const intervalo=setInterval(()=>{el.innerHTML+=texto.charAt(i);i++;if(i>=texto.length){clearInterval(intervalo);if(callback) callback();}},45);
+}
+
+function trocarTela(id){
+  document.getElementById("musica").pause();
+  const fade=document.getElementById("fade");
+  fade.classList.add("active");
+
+  setTimeout(()=>{
+    document.querySelectorAll('.screen').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    fade.classList.remove("active");
+
+    if(id==="tela2") digitar("txt2", textos.txt2, ()=>btn2.style.display="inline-block");
+    if(id==="tela3") btn3.style.display="inline-block";
+    if(id==="tela5") digitar("txtFinal", textos.final, ()=>btnMusica.style.display="inline-block");
+  },1200);
+}
+
+function verificarSenha(){
+  if(senha.value==="14122025"){
+    mensagemSecreta.style.display="block";
+    digitar("mensagemSecreta", textos.segredo);
+    setTimeout(()=>btnFinal.style.display="inline-block",5000);
+  }else{
+    alert("Senha incorreta 😢");
+  }
+}
+
+function tocarMusica(){
+  const audio = document.getElementById("musica.mp3.mp3");
+
+  audio.currentTime = 131; 
+  audio.volume = 0;       
+  audio.play();
+
+  let vol = 0;
+  const fadeIn = setInterval(()=>{if(vol < 0.8){vol += 0.02;audio.volume = vol;}else{clearInterval(fadeIn);}},200);
+
+  setTimeout(()=>{audio.pause();},53000);
+}
+
+digitar("txt1", textos.txt1, ()=>btn1.style.display="inline-block");
+
+const stars=document.getElementById("stars");
+for(let i=0;i<220;i++){
+  const s=document.createElement("span");
+  s.style.left=Math.random()*window.innerWidth+"px";
+  s.style.top=Math.random()*window.innerHeight+"px";
+  s.style.animationDuration=(Math.random()*20+10)+"s";
+  stars.appendChild(s);
+}
+</script>
+
+</body>
+</html>
